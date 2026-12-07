@@ -269,7 +269,7 @@ _/april26cas redirect_asis ;
 _/april27 redirect_asis ;
 _/april27camed redirect_asis ;
 _/april27cas redirect_asis ;
-_/ar static-public-nocache ;
+_/ar redirect_asis ;
 _/arc25 redirect_asis ;
 _/archives redirect_asis ;
 _/armyrotc redirect_asis ;
