@@ -25,3 +25,7 @@ RUN f=/etc/erb/nginx/default.d/www.conf.erb \
   && if [ "$n_inc" != "$n_pass" ] || [ "$n_inc" != 5 ]; then \
        echo "upstream-header-limits: $n_inc includes for $n_pass proxy_pass lines in $f; check the base image's www.conf.erb" >&2; exit 1; \
      fi
+
+# Page for nginx's 494 (request header or cookie too large): see files/header-too-large.conf.
+ADD files/header-too-large.conf /etc/nginx/default.d/header-too-large.conf
+ADD files/html/header-too-large.html /usr/share/nginx/html/_errors/header-too-large.html

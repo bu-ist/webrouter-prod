@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Too many cookies &middot; Boston University</title>
+<style>
+body { margin: 0; font: 1.125rem/1.6 Arial, Helvetica, sans-serif; color: #222; background: #fff; }
+main { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 1rem; }
+button { font: inherit; padding: .6rem 1.2rem; color: #fff; background: #c00; border: 2px solid #c00; border-radius: 4px; cursor: pointer; }
+button:hover { background: #900; border-color: #900; }
+button:focus-visible, a:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+a { color: #0b5394; }
+#result { min-height: 1.6em; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+<h1>This page could not load because your browser sent too many cookies</h1>
+<p>Over time, analytics and advertising services store cookies for this site in your browser. When there are too many, the request is too large for the server to accept.</p>
+<p>The button below deletes those analytics and advertising cookies for <span class="site">this site</span> and loads the page again. It keeps the cookies that keep you signed in.</p>
+<p><button type="button" id="clear">Delete analytics cookies and try again</button></p>
+<p id="result" role="status" aria-live="polite"></p>
+<p>If the page still does not load, clear cookies for <span class="site">this site</span> in your browser's settings, or open the page in a private window.</p>
+<p>For help, contact the Boston University IT Help Center: 617-353-HELP (4357) or ithelp@bu.edu.</p>
+</main>
+<script>
+(function () {
+  // Client-side analytics and advertising cookies. Sign-in, WordPress, load balancer
+  // and application cookies are never on this list.
+  var deny = [/^_ga$/, /^_ga_/, /^_gid$/, /^_gat/, /^_gcl_/, /^__utm/, /^_hj/, /^__hs/, /^hubspotutk$/,
+    /^_fbp$/, /^_ttp$/, /^ttcsid/, /^_rdt_/, /^_clck$/, /^_clsk$/, /^_scid/, /^__qca$/, /^mp_/,
+    /^_ce\./, /^FPLC$/, /^nmstat$/, /^_uetsid$/, /^_uetvid$/, /^_tt_enable_cookie$/];
+  function denied(n) { for (var i = 0; i < deny.length; i++) { if (deny[i].test(n)) { return true; } } return false; }
+  function expire(name) {
+    var host = location.hostname, domains = ['', host, '.' + host], paths = ['/'], parts = host.split('.');
+    for (var d = 1; d < parts.length - 1; d++) { domains.push('.' + parts.slice(d).join('.')); }
+    var segs = location.pathname.split('/'), p = '';
+    for (var s = 1; s < segs.length; s++) { if (segs[s]) { p += '/' + segs[s]; paths.push(p, p + '/'); } }
+    for (var i = 0; i < domains.length; i++) {
+      for (var j = 0; j < paths.length; j++) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=' + paths[j] +
+          (domains[i] ? '; domain=' + domains[i] : '');
+      }
+    }
+  }
+  var site = location.hostname, mark = 'bu-header-too-large-cleared';
+  var spans = document.querySelectorAll('.site');
+  for (var k = 0; k < spans.length; k++) { spans[k].textContent = site; }
+  // Shown again within a minute of the button's reload: the deletion ran but was not enough.
+  var before = null;
+  try {
+    var saved = (sessionStorage.getItem(mark) || '').split(':');
+    sessionStorage.removeItem(mark);
+    if (saved.length === 2 && Date.now() - Number(saved[1]) < 60000) { before = saved[0]; }
+  } catch (e) {}
+  if (before) {
+    document.getElementById('result').textContent = 'Analytics cookies were deleted (' + before + '), but the request is still too large. Clear cookies for ' + site + ' in your browser settings, or use a private window.';
+  }
+  document.getElementById('clear').addEventListener('click', function () {
+    var names = document.cookie ? document.cookie.split(';') : [], n = 0, seen = {};
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i].split('=')[0].replace(/^\s+|\s+$/g, '');
+      if (name && !seen[name] && denied(name)) { seen[name] = 1; expire(name); n++; }
+    }
+    var out = document.getElementById('result');
+    if (n === 0) { out.textContent = 'No analytics cookies were found to delete. Clear cookies for ' + site + ' in your browser settings instead.'; return; }
+    this.disabled = true;
+    try { sessionStorage.setItem(mark, n + ':' + Date.now()); } catch (e) {}
+    out.textContent = 'Deleted ' + n + ' analytics cookies. Loading the page again.';
+    setTimeout(function () { location.reload(); }, 1200);
+  });
+})();
+</script>
+</body>
+</html>
