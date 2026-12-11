@@ -1593,8 +1593,6 @@ _/tdl redirect_asis ;
 _/tech/av static-protected ;
 _/tech/buw-training static-public ;
 _/tech/plan2015 static-public ;
-_/tech/slp static-public ;
-_/tech/tickets redirect_asis ;
 _/tech/wp-assets static-protected ;
 _/techweb redirect_asis ;
 _/telefund redirect_asis ;
