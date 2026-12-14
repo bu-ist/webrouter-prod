@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Too many cookies &middot; Boston University</title>
+<title>Request too large &middot; Boston University</title>
 <style>
 body { margin: 0; font: 1.125rem/1.6 Arial, Helvetica, sans-serif; color: #222; background: #fff; }
 main { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; }
@@ -18,12 +18,12 @@ a { color: #0b5394; }
 </head>
 <body>
 <main>
-<h1>This page could not load because your browser sent too many cookies</h1>
-<p>Over time, analytics and advertising services store cookies for this site in your browser. When there are too many, the request is too large for the server to accept.</p>
+<h1>This page could not load because the request was too large</h1>
+<p>The usual cause is too many cookies. Over time, analytics and advertising services store cookies for this site in your browser, and when there are too many, the request is too large for the server to accept. A very long link can cause the same error.</p>
 <p>The button below deletes those analytics and advertising cookies for <span class="site">this site</span> and loads the page again. It keeps the cookies that keep you signed in.</p>
 <p><button type="button" id="clear">Delete analytics cookies and try again</button></p>
 <p id="result" role="status" aria-live="polite"></p>
-<p>If the page still does not load, clear cookies for <span class="site">this site</span> in your browser's settings, or open the page in a private window.</p>
+<p>If the page still does not load, clear cookies for <span class="site">this site</span> in your browser's settings, or open the page in a private window. If you followed a long link, start from the <a href="/">home page</a> instead.</p>
 <p>For help, contact the Boston University IT Help Center: 617-353-HELP (4357) or ithelp@bu.edu.</p>
 </main>
 <script>
@@ -57,7 +57,7 @@ a { color: #0b5394; }
     if (saved.length === 2 && Date.now() - Number(saved[1]) < 60000) { before = saved[0]; }
   } catch (e) {}
   if (before) {
-    document.getElementById('result').textContent = 'Analytics cookies were deleted (' + before + '), but the request is still too large. Clear cookies for ' + site + ' in your browser settings, or use a private window.';
+    document.getElementById('result').textContent = 'Analytics cookies were deleted (' + before + '), but the request is still too large. Clear cookies for ' + site + ' in your browser settings or use a private window. If you followed a long link, start from the home page instead.';
   }
   document.getElementById('clear').addEventListener('click', function () {
     var names = document.cookie ? document.cookie.split(';') : [], n = 0, seen = {};
@@ -66,7 +66,7 @@ a { color: #0b5394; }
       if (name && !seen[name] && denied(name)) { seen[name] = 1; expire(name); n++; }
     }
     var out = document.getElementById('result');
-    if (n === 0) { out.textContent = 'No analytics cookies were found to delete. Clear cookies for ' + site + ' in your browser settings instead.'; return; }
+    if (n === 0) { out.textContent = 'No analytics cookies were found to delete. Clear cookies for ' + site + ' in your browser settings, or, if you followed a long link, start from the home page.'; return; }
     this.disabled = true;
     try { sessionStorage.setItem(mark, n + ':' + Date.now()); } catch (e) {}
     out.textContent = 'Deleted ' + n + ' analytics cookies. Loading the page again.';
