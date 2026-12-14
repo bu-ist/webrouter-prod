@@ -106,6 +106,8 @@ safe to release to in a change restriction period.  That is because:
 - The config files in this repo are limited to map files, with this exception:
   - `files/upstream-header-limits.conf` and `files/upstream-header-limits.inc` change which request
     headers are passed to backends. Changes to them affect every site and are not covered by this rule.
+  - `files/header-too-large.conf` and `files/html/header-too-large.html` set the page served when a
+    request header is too large. Changes to them affect every site and are not covered by this rule.
 - The CodeBuild part of the release process will run nginx -t to ensure that there are no map errors prior
   to release.
 - The CodePipeline will back out to the old running version if the updated version does not stabilize.
