@@ -103,7 +103,9 @@ This repo contains the landscape specific files for the BU web router.  In gener
 safe to release to in a change restriction period.  That is because:
 
 - The version of the base image is date tagged to ensure that no software updates accidently sneak through.
-- The config files in this repo are limited to map files
+- The config files in this repo are limited to map files, with this exception:
+  - `files/upstream-header-limits.conf` and `files/upstream-header-limits.inc` change which request
+    headers are passed to backends. Changes to them affect every site and are not covered by this rule.
 - The CodeBuild part of the release process will run nginx -t to ensure that there are no map errors prior
   to release.
 - The CodePipeline will back out to the old running version if the updated version does not stabilize.
@@ -129,6 +131,10 @@ During initial builds and configuration we are using the tag latest.
 1. Use `git pull` to ensure that we are operating with the latest version of the configuration.
 2. Use `git status` to double-check status of files.
 3. Edit Dockerfile and change the tag as part of the `FROM dsmk/web-router-base:date`
+   The build adds an include to every `proxy_pass` location of the base image's
+   `default.d/www.conf.erb` (see the `upstream-header-limits` step in the Dockerfile). If the new base
+   changes those locations, the build stops with an `upstream-header-limits:` message; update that
+   step to match before going further.
 4. Use `git status` to double-check status of files.
 5. Use `git diff` to see what changed.
 6. Use `git add` to select files for inclusion.
