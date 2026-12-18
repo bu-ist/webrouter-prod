@@ -560,6 +560,7 @@ _/cgs60th redirect_asis ;
 _/chapel/av static-public ;
 # This is a common 404 page; routing away from WordPress for efficiency:
 _/chapel/images static-public ;
+_/charitable27 redirect_asis ;
 _/childcognition redirect_asis ;
 _/chips redirect_asis ;
 _/cho redirect ;
@@ -1679,6 +1680,7 @@ _/wine redirect_asis ;
 _/winter2024 redirect_asis ;
 _/winter2025 redirect_asis ;
 _/winter26 redirect_asis ;
+_/winter27 redirect_asis ;
 _/winterfest redirect_asis ;
 _/wintersupport2024 redirect_asis ;
 _/wintersupport2025 redirect_asis ;
